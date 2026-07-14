@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Profile picture placeholder">
+  <rect width="400" height="400" fill="#4c2a6b"/>
+  <!-- simple avatar silhouette in EVA green -->
+  <circle cx="200" cy="160" r="70" fill="#9bc021"/>
+  <path d="M80 340c0-66 54-115 120-115s120 49 120 115z" fill="#9bc021"/>
+  <text x="200" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ffffff" text-anchor="middle" opacity="0.85">Your Photo Here</text>
+</svg>

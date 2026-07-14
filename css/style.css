@@ -1,7 +1,19 @@
 /* ============================================================
-   Custom styles for Alejandro Umila's portfolio
-   Layered on top of Bootstrap 5
+   Custom styles for Adomin.dev portfolio
+   Palette inspired by Evangelion Unit-01: deep purple, signature
+   yellow-green, and near-black. Solid colors only — no gradients.
    ============================================================ */
+
+:root {
+  --eva-purple: #4c2a6b;        /* main purple (Unit-01 body) */
+  --eva-purple-dark: #341c4c;   /* darker purple for hovers */
+  --eva-green: #9bc021;         /* signature yellow-green accent */
+  --eva-green-dark: #7c9c17;    /* darker green for hovers */
+  --eva-ink: #17101f;           /* near-black purple (nav/hero/footer) */
+  --eva-amber: #e8971f;         /* rare core-orange accent */
+  --eva-surface: #f4f2f7;       /* light background tint */
+  --text: #2b2333;              /* dark, slightly purple text */
+}
 
 /* Smooth scrolling when clicking navbar links */
 html {
@@ -10,6 +22,7 @@ html {
 
 body {
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
 }
 
 /* Offset anchor targets so the fixed navbar doesn't cover headings */
@@ -18,24 +31,310 @@ header {
   scroll-margin-top: 70px;
 }
 
-/* ---------- Navbar ---------- */
-#mainNav {
-  background-color: #1e293b;
+/* ---------- Section titles with an accent underline ---------- */
+.section-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: var(--eva-ink);
 }
 
+/* center the inline-block title within a text-center container */
+.text-center > .section-title {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 4px;
+  background: var(--eva-green); /* solid, no gradient */
+}
+
+/* small technical tick to the left of the underline (EVA artifact) */
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-46px);
+  width: 8px;
+  height: 4px;
+  background: var(--eva-purple);
+}
+
+/* ---------- Navbar ---------- */
+#mainNav {
+  background-color: var(--eva-ink);
+  transition: padding 0.3s ease, background-color 0.3s ease;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(155, 192, 33, 0.25); /* thin green hairline */
+}
+
+#mainNav.scrolled {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.brand-accent {
+  color: var(--eva-green);
+}
+
+/* animated underline on nav links */
 #mainNav .nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
   transition: color 0.2s ease;
 }
 
-#mainNav .nav-link:hover {
-  color: #facc15;
+#mainNav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--eva-green);
+  transition: width 0.25s ease;
+}
+
+#mainNav .nav-link:hover::after,
+#mainNav .nav-link.active::after {
+  width: 100%;
+}
+
+#mainNav .nav-link:hover,
+#mainNav .nav-link.active {
+  color: var(--eva-green);
 }
 
 /* ---------- Hero ---------- */
 .hero {
-  min-height: 90vh;
-  padding-top: 70px; /* clears the fixed navbar */
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  position: relative;
+  min-height: 100vh;
+  padding-top: 70px;
+  background-color: var(--eva-purple); /* solid, no gradient */
+  overflow: hidden;
+}
+
+/* subtle technical grid overlay (thin lines, not a gradient blend) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%239bc021' stroke-width='1' stroke-opacity='0.06'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+/* green corner brackets in the hero (EVA HUD artifact) */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 90px;
+  left: 24px;
+  width: 40px;
+  height: 40px;
+  border-top: 3px solid var(--eva-green);
+  border-left: 3px solid var(--eva-green);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--eva-green);
+  margin-bottom: 0.75rem;
+}
+
+/* replace the old floating gradient blobs with subtle solid line artifacts */
+.hero-shape {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* bottom-right corner bracket */
+.hero-shape-1 {
+  right: 24px;
+  bottom: 24px;
+  width: 40px;
+  height: 40px;
+  border-bottom: 3px solid var(--eva-green);
+  border-right: 3px solid var(--eva-green);
+}
+
+/* thin vertical guide line */
+.hero-shape-2 {
+  right: 12%;
+  top: 20%;
+  width: 1px;
+  height: 160px;
+  background: rgba(155, 192, 33, 0.25);
+}
+
+/* small crosshair mark */
+.hero-shape-3 {
+  left: 14%;
+  bottom: 22%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(155, 192, 33, 0.4);
+  border-radius: 50%;
+}
+
+/* scroll-down indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  z-index: 2;
+}
+
+.hero-scroll-dot {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--eva-green);
+  animation: scrollDot 1.6s ease-in-out infinite;
+}
+
+/* thin hazard-stripe divider just below the hero (subtle EVA nod) */
+.hero + section::before,
+.hazard-divider {
+  content: "";
+  display: block;
+}
+
+/* ---------- About ---------- */
+#about {
+  position: relative;
+}
+
+.profile-wrap {
+  display: inline-block;
+  padding: 6px;
+  background: var(--eva-purple);          /* solid ring */
+  border: 3px solid var(--eva-green);      /* layered "armor" edge */
+  box-shadow: 0 10px 26px rgba(76, 42, 107, 0.28);
+  transition: transform 0.3s ease;
+}
+
+.profile-wrap:hover {
+  transform: translateY(-4px);
+}
+
+.profile-pic {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border: 4px solid var(--eva-ink);
+  display: block;
+}
+
+.location-line {
+  color: var(--eva-purple);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-icon {
+  color: var(--eva-green);
+}
+
+/* skill pills */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-pill {
+  background: var(--eva-surface);
+  color: var(--eva-purple);
+  border: 1px solid rgba(76, 42, 107, 0.2);
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-pill:hover {
+  background: var(--eva-green);
+  color: var(--eva-ink);
+  border-color: var(--eva-green);
+  transform: translateY(-3px);
+}
+
+/* ---------- Social links ---------- */
+.socials {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.text-center .socials,
+.footer-socials {
+  justify-content: center;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--eva-surface);
+  color: var(--eva-purple);
+  border: 1px solid rgba(76, 42, 107, 0.2);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.social-link:hover {
+  background: var(--eva-purple);
+  color: #fff;
+  border-color: var(--eva-purple);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 18px rgba(76, 42, 107, 0.35);
+}
+
+/* footer socials sit on the dark background */
+.footer-socials .social-link {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(155, 192, 33, 0.25);
+}
+
+.footer-socials .social-link:hover {
+  background: var(--eva-green);
+  color: var(--eva-ink);
+  border-color: var(--eva-green);
 }
 
 /* ---------- Portfolio ---------- */
@@ -45,46 +344,152 @@ header {
 }
 
 .project-card {
+  position: relative;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-top: 3px solid transparent; /* becomes green on hover */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-/* Hover effect: lift the card and deepen the shadow */
 .project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-10px);
+  box-shadow: 0 16px 32px rgba(23, 16, 31, 0.18) !important;
+  border-top-color: var(--eva-green);
 }
 
-.project-card .card-img-top {
+/* subtle green corner bracket artifact on each card */
+.project-card::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 2px solid var(--eva-green);
+  border-right: 2px solid var(--eva-green);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.project-card:hover::after {
+  opacity: 0.7;
+}
+
+/* image zoom-on-hover, clipped by the wrapper */
+.card-img-wrap {
+  overflow: hidden;
+}
+
+.card-img-wrap .card-img-top {
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-img-wrap .card-img-top {
+  transform: scale(1.08);
 }
 
 /* Project titles are clickable (they change the section color) */
 .project-title {
   cursor: pointer;
   display: inline-block;
+  color: var(--eva-ink);
   transition: color 0.2s ease;
 }
 
 .project-title:hover {
-  color: #4f46e5;
+  color: var(--eva-purple);
 }
 
 /* ---------- Buttons ---------- */
 .btn-primary {
-  background-color: #4f46e5;
-  border-color: #4f46e5;
+  background-color: var(--eva-purple);
+  border-color: var(--eva-purple);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary:hover {
-  background-color: #4338ca;
-  border-color: #4338ca;
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--eva-purple-dark);
+  border-color: var(--eva-purple-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(76, 42, 107, 0.35);
+}
+
+/* hero primary CTA: signature green */
+.btn-light {
+  background-color: var(--eva-green);
+  border-color: var(--eva-green);
+  color: var(--eva-ink);
+  font-weight: 600;
+}
+
+.btn-light:hover {
+  background-color: var(--eva-green-dark);
+  border-color: var(--eva-green-dark);
+  color: var(--eva-ink);
+  transform: translateY(-2px);
+}
+
+.btn-outline-light:hover {
+  color: var(--eva-ink);
+  background-color: #fff;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* form focus in EVA green */
+.form-control:focus {
+  border-color: var(--eva-green);
+  box-shadow: 0 0 0 0.2rem rgba(155, 192, 33, 0.25);
+}
+
+/* ---------- Contact ---------- */
+#contact.bg-light {
+  background-color: var(--eva-surface) !important;
 }
 
 /* ---------- Footer ---------- */
 #footer {
-  background-color: #1e293b;
+  background-color: var(--eva-ink);
+  border-top: 1px solid rgba(155, 192, 33, 0.25);
+}
+
+/* ---------- Scroll-reveal animation ----------
+   Elements are only hidden when JavaScript is available (html.js).
+   If JS is disabled, everything stays visible instead of being stuck hidden. */
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+html.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollDot {
+  0%   { top: 8px; opacity: 1; }
+  70%  { top: 24px; opacity: 0; }
+  100% { top: 8px; opacity: 0; }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-scroll-dot, .hero-content { animation: none; }
 }
