@@ -1,0 +1,90 @@
+/* ============================================================
+   Custom styles for Alejandro Umila's portfolio
+   Layered on top of Bootstrap 5
+   ============================================================ */
+
+/* Smooth scrolling when clicking navbar links */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Offset anchor targets so the fixed navbar doesn't cover headings */
+section,
+header {
+  scroll-margin-top: 70px;
+}
+
+/* ---------- Navbar ---------- */
+#mainNav {
+  background-color: #1e293b;
+}
+
+#mainNav .nav-link {
+  transition: color 0.2s ease;
+}
+
+#mainNav .nav-link:hover {
+  color: #facc15;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 90vh;
+  padding-top: 70px; /* clears the fixed navbar */
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+/* ---------- Portfolio ---------- */
+#portfolio {
+  /* transition makes the JS background-color change fade smoothly */
+  transition: background-color 0.4s ease;
+}
+
+.project-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect: lift the card and deepen the shadow */
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.project-card .card-img-top {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Project titles are clickable (they change the section color) */
+.project-title {
+  cursor: pointer;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.project-title:hover {
+  color: #4f46e5;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+  border-color: #4338ca;
+}
+
+/* ---------- Footer ---------- */
+#footer {
+  background-color: #1e293b;
+}
