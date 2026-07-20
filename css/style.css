@@ -447,6 +447,18 @@ header {
   box-shadow: 0 0 0 0.2rem rgba(155, 192, 33, 0.25);
 }
 
+/* Validation colours: keep errors red (universal), but make the
+   "valid" state use the site's green instead of Bootstrap's default.
+   Bootstrap 5.3 exposes these as CSS variables, so we just re-point them. */
+.needs-validation {
+  --bs-form-valid-color: var(--eva-green-dark);
+  --bs-form-valid-border-color: var(--eva-green-dark);
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+}
+
 /* ---------- Contact ---------- */
 #contact.bg-light {
   background-color: var(--eva-surface) !important;

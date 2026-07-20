@@ -2,7 +2,7 @@
    Interactivity for the portfolio page
 
    REQUIRED FEATURES (assignment):
-   1) Show an alert when the contact form is submitted
+   1) Validate the contact form, then show an alert when it is submitted
    2) Change the portfolio section background when a project title is clicked
 
    EXTRA "pizzazz":
@@ -19,15 +19,35 @@ document.addEventListener("DOMContentLoaded", function () {
   contactForm.addEventListener("submit", function (event) {
     // Stop the page from actually reloading/submitting
     event.preventDefault();
+    event.stopPropagation();
 
-    // Grab the name so the message feels personal
-    const name = document.getElementById("name").value.trim();
+    // Trim first, so a field containing only spaces counts as empty
+    ["name", "email", "message"].forEach(function (id) {
+      const field = document.getElementById(id);
+      field.value = field.value.trim();
+    });
+
+    // Ask the browser to check every field against its HTML rules
+    // (required, type="email", minlength). If anything fails, show the
+    // error messages, focus the first bad field, and stop — no alert.
+    if (!contactForm.checkValidity()) {
+      contactForm.classList.add("was-validated");
+      const firstInvalid = contactForm.querySelector(":invalid");
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    // From here on, every field is valid.
+    const name = document.getElementById("name").value;
     const greeting = name ? name : "there";
 
     alert("Thanks, " + greeting + "! Your message has been sent.");
 
-    // Clear the form after "sending"
+    // Clear the form after "sending", and clear the validation marks too
     contactForm.reset();
+    contactForm.classList.remove("was-validated");
   });
 
 
